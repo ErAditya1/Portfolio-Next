@@ -38,6 +38,7 @@ import {
   FileText,
   SlidersHorizontal
 } from "lucide-react";
+import { cld } from "@/lib/cloudinary-url";
 
 export interface BlogItem {
   _id: string;
@@ -299,7 +300,7 @@ export function BlogPageClient({ initialBlogs, popularTopics = [] }: BlogPageCli
                   <div className="lg:col-span-5 aspect-[16/10] rounded-3xl overflow-hidden bg-gradient-to-br from-[#0c1033] to-[#1a1c4b] p-7 flex flex-col justify-between relative shadow-inner border border-indigo-500/20">
                     {featuredArticle.coverImage ? (
                       <img
-                        src={featuredArticle.coverImage}
+                        src={cld(featuredArticle.coverImage, 960)}
                         alt={featuredArticle.title}
                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -430,7 +431,7 @@ export function BlogPageClient({ initialBlogs, popularTopics = [] }: BlogPageCli
                         <div className="relative aspect-[16/10] overflow-hidden bg-accent/40 border-b border-border/40">
                           {hasCover ? (
                             <img
-                              src={article.coverImage}
+                              src={cld(article.coverImage, 640)} loading="lazy" decoding="async"
                               alt={article.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                             />
@@ -608,7 +609,7 @@ export function BlogPageClient({ initialBlogs, popularTopics = [] }: BlogPageCli
                         {/* Mini Thumbnail */}
                         <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-950/80 to-purple-950/60 flex items-center justify-center shrink-0 border border-border/50 text-[10px] font-bold text-indigo-400 overflow-hidden">
                           {art.coverImage ? (
-                            <img src={art.coverImage} alt={art.title} className="w-full h-full object-cover" />
+                            <img src={cld(art.coverImage, 96)} loading="lazy" decoding="async" alt={art.title} className="w-full h-full object-cover" />
                           ) : (
                             <Code2 className="w-5 h-5 text-indigo-400" />
                           )}

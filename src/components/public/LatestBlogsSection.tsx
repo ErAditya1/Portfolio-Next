@@ -17,6 +17,7 @@ import {
   Layers
 } from "lucide-react";
 import { Container } from "@/components/Container";
+import { cld } from "@/lib/cloudinary-url";
 
 export interface BlogPreviewItem {
   title: string;
@@ -126,7 +127,7 @@ export function LatestBlogsSection({ blogs }: LatestBlogsSectionProps) {
                     <div className="relative aspect-[16/10] overflow-hidden bg-accent/40 border-b border-border/40">
                       {hasCover ? (
                         <img
-                          src={b.coverImage}
+                          src={cld(b.coverImage, 640)} loading="lazy" decoding="async"
                           alt={b.title}
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />

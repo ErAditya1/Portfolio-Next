@@ -17,6 +17,7 @@ import {
   Eye,
   SlidersHorizontal
 } from "lucide-react";
+import { cld } from "@/lib/cloudinary-url";
 
 export function GalleryGrid({ items }: { items: IGallery[] }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -207,7 +208,7 @@ export function GalleryGrid({ items }: { items: IGallery[] }) {
                   {/* Card Background: Visual Image OR Styled Canvas */}
                   {hasImage ? (
                     <img
-                      src={item.imageUrl}
+                      src={cld(item.imageUrl, 640)} loading="lazy" decoding="async"
                       alt={item.title}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                     />
@@ -330,7 +331,7 @@ export function GalleryGrid({ items }: { items: IGallery[] }) {
               >
                 {selectedImage.imageUrl ? (
                   <img
-                    src={selectedImage.imageUrl}
+                    src={cld(selectedImage.imageUrl, 1600)}
                     alt={selectedImage.title}
                     className="w-full h-full object-contain rounded-2xl shadow-2xl"
                   />

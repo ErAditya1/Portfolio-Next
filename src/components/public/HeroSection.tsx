@@ -40,6 +40,13 @@ const stagger = {
   },
 };
 
+const HERO_WORDS = [
+  "Intelligent AI Systems",
+  "Scalable SaaS Platforms",
+  "Real-Time Voice Agents",
+  "Cloud Architectures",
+];
+
 export function HeroSection({ settings }: { settings?: ISiteSettings }) {
   const [copiedCmd, setCopiedCmd] = useState(false);
 
@@ -94,31 +101,38 @@ export function HeroSection({ settings }: { settings?: ISiteSettings }) {
 
             {/* 2. Main Headline with Auto-Typer Dynamic Rotation */}
             <motion.div variants={fadeUp} className="space-y-3">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground leading-[1.14] tracking-tight">
+              {/* Visual headline. Not the H1: the typed words only exist after hydration. */}
+              <p className="text-4xl sm:text-5xl lg:text-6xl font-black text-foreground leading-[1.14] tracking-tight">
                 Building Modern{" "}
                 <br className="hidden sm:inline" />
-                <TypewriterText
-                  words={[
-                    "Intelligent AI Systems",
-                    "Scalable SaaS Platforms",
-                    "Real-Time Voice Agents",
-                    "Cloud Architectures",
-                  ]}
-                  textClassName="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent"
-                  typingSpeed={65}
-                  deletingSpeed={30}
-                  pauseDuration={2400}
-                />
-              </h1>
+                {/* Every word sits invisibly in the same grid cell, so the box is always as big as the
+                    longest one and typing never shifts the layout (was CLS 0.37). */}
+                <span className="inline-grid align-top">
+                  {HERO_WORDS.map((w) => (
+                    <span key={w} aria-hidden="true" className="invisible col-start-1 row-start-1 pr-2">
+                      {w}
+                    </span>
+                  ))}
+                  <span className="col-start-1 row-start-1">
+                    <TypewriterText
+                      words={HERO_WORDS}
+                      textClassName="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent"
+                      typingSpeed={65}
+                      deletingSpeed={30}
+                      pauseDuration={2400}
+                    />
+                  </span>
+                </span>
+              </p>
 
-              {/* Semantic Entity Locator */}
-              <p className="text-xs sm:text-sm font-mono text-muted-foreground flex items-center gap-2">
+              {/* Semantic H1: who, what, where (server-rendered, read by search engines and AI crawlers) */}
+              <h1 className="text-xs sm:text-sm font-mono font-normal text-muted-foreground flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                 <span>
                   <strong className="text-foreground">{name}</strong> — Full Stack Developer at{" "}
                   <span className="text-indigo-600 dark:text-indigo-400 font-bold">Feeding Trends</span>, Lucknow
                 </span>
-              </p>
+              </h1>
             </motion.div>
 
             {/* 3. Dynamically Loaded Engineering Statement */}

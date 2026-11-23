@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, Building2, GraduationCap, Home } from "lucide-react";
+import { cld } from "@/lib/cloudinary-url";
 
 export interface CompanyCardItem {
   id: string;
@@ -72,7 +73,7 @@ export function CompanySlider({ companies }: { companies: CompanyCardItem[] }) {
                 {comp.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={comp.logo}
+                    src={cld(comp.logo, 112)}
                     alt={comp.name}
                     loading="lazy"
                     className="w-full h-full object-cover"

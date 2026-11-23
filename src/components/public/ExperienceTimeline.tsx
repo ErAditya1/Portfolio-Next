@@ -13,6 +13,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowRight, Briefcase, Building2, Calendar, Check, ChevronDown, Code2, GraduationCap, MapPin, Sparkles } from "lucide-react";
 import { Container } from "@/components/Container";
+import { cld } from "@/lib/cloudinary-url";
 
 export interface TimelineExperienceItem {
   id?: string;
@@ -89,7 +90,7 @@ function CompanyMark({ item, size = "md" }: { item: TimelineExperienceItem; size
       {showLogo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={item.companyLogo}
+          src={cld(item.companyLogo, 112)}
           alt={`${item.company} logo`}
           loading="lazy"
           onLoad={(e) => {

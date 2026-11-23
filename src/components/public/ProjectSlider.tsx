@@ -14,6 +14,7 @@ import {
   Layers,
   ArrowUpRight
 } from "lucide-react";
+import { cld } from "@/lib/cloudinary-url";
 
 export interface ProjectItem {
   id: string;
@@ -165,7 +166,7 @@ export function ProjectSlider({ projects }: ProjectSliderProps) {
                   <div className="relative aspect-[16/10] overflow-hidden bg-accent/40 border-b border-border/50">
                     {proj.img ? (
                       <img
-                        src={proj.img}
+                        src={cld(proj.img, 640)} loading="lazy" decoding="async"
                         alt={proj.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                       />

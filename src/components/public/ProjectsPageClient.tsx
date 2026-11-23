@@ -21,6 +21,7 @@ import {
   Box
 } from "lucide-react";
 import { CallToActionSection } from "@/components/public/CallToActionSection";
+import { cld } from "@/lib/cloudinary-url";
 
 export interface ProjectCardData {
   _id: string;
@@ -164,7 +165,7 @@ export function ProjectsPageClient({ initialProjects }: ProjectsPageClientProps)
                 <div className="relative aspect-[16/10] overflow-hidden bg-accent/30 flex items-center justify-center">
                   {dbOrFeatured?.[0]?.coverImage ? (
                     <img
-                      src={dbOrFeatured[0].coverImage}
+                      src={cld(dbOrFeatured[0].coverImage, 960)}
                       alt="Featured Project Preview"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     />
@@ -253,7 +254,7 @@ export function ProjectsPageClient({ initialProjects }: ProjectsPageClientProps)
                   {/* Card Header Thumbnail */}
                   <div className="relative aspect-video overflow-hidden bg-accent">
                     <img
-                      src={proj.coverImage}
+                      src={cld(proj.coverImage, 640)} loading="lazy" decoding="async"
                       alt={proj.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -365,7 +366,7 @@ export function ProjectsPageClient({ initialProjects }: ProjectsPageClientProps)
                 <div className="relative aspect-video overflow-hidden bg-accent/40">
                   {proj.coverImage ? (
                     <img
-                      src={proj.coverImage}
+                      src={cld(proj.coverImage, 640)} loading="lazy" decoding="async"
                       alt={proj.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -381,7 +382,7 @@ export function ProjectsPageClient({ initialProjects }: ProjectsPageClientProps)
                   )}
                   {proj.logoUrl && (
                     <div className="absolute top-3 left-3 w-9 h-9 rounded-xl overflow-hidden border-2 border-white/20 bg-background/80 backdrop-blur-md shadow-md">
-                      <img src={proj.logoUrl} alt={proj.title} className="w-full h-full object-cover" />
+                      <img src={cld(proj.logoUrl, 96)} loading="lazy" decoding="async" alt={proj.title} className="w-full h-full object-cover" />
                     </div>
                   )}
                   {proj.isMinor && (

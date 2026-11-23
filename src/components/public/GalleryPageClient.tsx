@@ -18,6 +18,7 @@ import {
   ChevronRight,
   Folder
 } from "lucide-react";
+import { cld } from "@/lib/cloudinary-url";
 
 export interface GalleryCardItem {
   id: string;
@@ -212,7 +213,7 @@ export function GalleryPageClient({ initialItems }: GalleryPageClientProps) {
                 <div className="w-full h-full rounded-2xl overflow-hidden relative flex items-center justify-center bg-gradient-to-br from-indigo-950/70 via-purple-950/50 to-black/80">
                   {galleryItems?.[0]?.imageUrl ? (
                     <img
-                      src={galleryItems[0].imageUrl}
+                      src={cld(galleryItems[0].imageUrl, 960)}
                       alt="Gallery Showcase Preview"
                       className="w-full h-full object-cover"
                     />
@@ -287,7 +288,7 @@ export function GalleryPageClient({ initialItems }: GalleryPageClientProps) {
               {/* Image Background or Gradient Card */}
               {item.imageUrl ? (
                 <img
-                  src={item.imageUrl}
+                  src={cld(item.imageUrl, 640)} loading="lazy" decoding="async"
                   alt={item.title}
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -360,7 +361,7 @@ export function GalleryPageClient({ initialItems }: GalleryPageClientProps) {
                 >
                   {selectedImage.imageUrl ? (
                     <img
-                      src={selectedImage.imageUrl}
+                      src={cld(selectedImage.imageUrl, 1600)}
                       alt={selectedImage.title}
                       className="w-full h-full object-contain rounded-2xl"
                     />

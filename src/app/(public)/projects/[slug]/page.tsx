@@ -31,6 +31,7 @@ import { graph, webPageNode, breadcrumbNode } from "@/lib/seo/schema";
 import { PERSON_ID, absUrl } from "@/lib/seo/site";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { cleanHtmlContent, demoteMarkdownH1 } from "@/lib/clean-content";
 
 export const revalidate = 3600;
 
@@ -351,11 +352,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {/<[a-z][\s\S]*>/i.test(project.content) ? (
               <div
                 className="blog-content leading-relaxed"
-                dangerouslySetInnerHTML={{ __html: project.content }}
+                dangerouslySetInnerHTML={{ __html: cleanHtmlContent(project.content) }}
               />
             ) : (
               <div className="blog-content leading-relaxed">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{project.content}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{demoteMarkdownH1(project.content)}</ReactMarkdown>
               </div>
             )}
           </section>

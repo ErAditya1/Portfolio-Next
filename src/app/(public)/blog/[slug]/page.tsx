@@ -10,6 +10,7 @@ import { JsonLd } from "@/components/public/JsonLd";
 import { pageMeta, clampDescription } from "@/lib/seo/meta";
 import { graph, webPageNode, breadcrumbNode } from "@/lib/seo/schema";
 import { PERSON_ID, absUrl } from "@/lib/seo/site";
+import { cleanHtmlContent } from "@/lib/clean-content";
 
 export const revalidate = 3600;
 
@@ -109,7 +110,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
   const pagePath = `/blog/${blog.slug}`;
   const postId = `${absUrl(pagePath)}#article`;
-  const wordCount = String(blog.content || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  const wordCount = cleanHtmlContent(String(blog.content || "")).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   const blogSchema = graph(
     webPageNode({ path: pagePath, name: blog.title, description: blog.excerpt, mainEntity: { "@id": postId }, dateModified: blog.updatedAt }),
     {
@@ -201,7 +202,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
             prose-blockquote:border-primary prose-blockquote:bg-accent/50 prose-blockquote:p-6 prose-blockquote:rounded-r-2xl prose-blockquote:text-foreground prose-blockquote:font-medium
             prose-img:rounded-3xl prose-img:border prose-img:border-border prose-img:shadow-md"
           >
-            <div className="blog-content" dangerouslySetInnerHTML={{ __html: blog.content }} />
+            <div className="blog-content" dangerouslySetInnerHTML={{ __html: cleanHtmlContent(blog.content) }} />
           </div>
         </article>
 
