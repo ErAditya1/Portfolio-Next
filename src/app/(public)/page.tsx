@@ -18,6 +18,7 @@ import { AskAISection } from "@/components/public/agent/AskAISection";
 import { ProjectSlider, ProjectItem } from "@/components/public/ProjectSlider";
 import { ServicesSection } from "@/components/public/ServicesSection";
 import { TechStackSection } from "@/components/public/TechStackSection";
+import { GitHubActivitySection } from "@/components/public/GitHubActivitySection";
 import { ExperienceTimeline, TimelineExperienceItem } from "@/components/public/ExperienceTimeline";
 import { GalleryGrid } from "@/components/public/GalleryGrid";
 import { LatestBlogsSection } from "@/components/public/LatestBlogsSection";
@@ -253,6 +254,9 @@ export default async function HomePage() {
 
       {/* 4. TECH STACK SECTION */}
       <TechStackSection />
+
+      {/* 4b. LIVE GITHUB ACTIVITY */}
+      <GitHubActivitySection />
 
       {/* 5. EXPERIENCE TIMELINE SECTION */}
       <ExperienceTimeline experiences={mappedTimelineExperiences} />

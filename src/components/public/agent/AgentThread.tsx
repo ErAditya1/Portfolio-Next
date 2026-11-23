@@ -32,7 +32,7 @@ import { useAgent } from "./AgentProvider";
 export const SUGGESTIONS = [
   "Show me Aditya's best Next.js projects",
   "What's his work experience?",
-  "Which skills is he strongest in?",
+  "How active is he on GitHub?",
   "I want to hire Aditya for a website",
 ];
 
@@ -61,6 +61,7 @@ const TOOL_META: Record<string, { running: string; done: string }> = {
   list_experience: { running: "Loading experience", done: "Loaded experience" },
   search_blogs: { running: "Searching blogs", done: "Searched blogs" },
   get_blog: { running: "Reading blog post", done: "Read blog post" },
+  get_github_activity: { running: "Checking GitHub", done: "Checked GitHub" },
   request_contact: { running: "Drafting your message", done: "Drafted message" },
 };
 
@@ -135,6 +136,7 @@ function followUpsFor(calls: ToolCall[], results: Map<string, string>): string[]
       "Is he open to new work?",
     ];
   }
+  if (names.includes("get_github_activity")) return ["What does he use TypeScript for?", "Show me his best projects", "Is he open to new work?"];
   if (names.includes("get_profile")) return ["Show me his best projects", "Walk me through his experience", "I want to hire Aditya"];
   if (names.includes("search_blogs") || names.includes("get_blog")) return ["Summarize his latest post", "What topics does he write about most?", "Show me his projects"];
   return ["Show me his best projects", "What's his work experience?", "How can I hire him?"];

@@ -88,6 +88,7 @@ const TOOL_LABELS: Record<string, string> = {
   list_experience: "Loading experience",
   search_blogs: "Searching blog posts",
   get_blog: "Reading blog post",
+  get_github_activity: "Checking live GitHub activity",
   request_contact: "Preparing your message",
 };
 
@@ -716,6 +717,84 @@ function ContactApproval({
 
 // ─── Dispatcher ──────────────────────────────────────────────────────────────
 
+type GitHubSummary = {
+  username: string;
+  profileUrl: string;
+  avatarUrl?: string;
+  publicRepos: number;
+  lastYear: { totalContributions: number; commits: number; pullRequests: number };
+  last30Days: number;
+  streak: { current: number; longest: number };
+  topLanguages: { name: string; color: string | null; percent: number }[];
+  recentRepos: { name: string; url: string; description: string | null; language: string | null }[];
+  recentWeeks: { date: string; count: number; level: number }[][];
+};
+
+const GH_LEVEL = ["bg-muted dark:bg-white/[0.06]", "bg-indigo-200 dark:bg-indigo-900", "bg-indigo-400 dark:bg-indigo-700", "bg-indigo-500", "bg-violet-600 dark:bg-violet-400"];
+
+function GitHubCard({ g, onAsk }: { g: GitHubSummary; onAsk?: Ask }) {
+  const stats = [
+    { label: "Last 12 months", value: g.lastYear.totalContributions.toLocaleString("en-IN") },
+    { label: "Last 30 days", value: g.last30Days.toLocaleString("en-IN") },
+    { label: "Current streak", value: `${g.streak.current}d` },
+    { label: "Public repos", value: String(g.publicRepos) },
+  ];
+  return (
+    <div className="w-full overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <div className="flex items-center gap-3 bg-gradient-to-r from-indigo-500/10 via-violet-500/5 to-transparent p-4">
+        <Github className="h-5 w-5 text-foreground" />
+        <a href={g.profileUrl} target="_blank" rel="noopener noreferrer" className="font-black text-foreground hover:text-indigo-500">@{g.username}</a>
+        <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
+        {stats.map((s) => (
+          <div key={s.label} className="bg-card p-3">
+            <div className="text-lg font-black text-foreground tabular-nums">{s.value}</div>
+            <div className="text-[11px] text-muted-foreground">{s.label}</div>
+          </div>
+        ))}
+      </div>
+      <div className="p-4 space-y-4">
+        <div className="flex gap-[3px] overflow-x-auto">
+          {g.recentWeeks.map((w, i) => (
+            <div key={i} className="flex flex-col gap-[3px]">
+              {w.map((d) => (
+                <div key={d.date} title={`${d.count} on ${d.date}`} className={`h-3 w-3 rounded-[3px] ${GH_LEVEL[d.level] ?? GH_LEVEL[0]}`} />
+              ))}
+            </div>
+          ))}
+        </div>
+        {g.topLanguages.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {g.topLanguages.slice(0, 5).map((l) => (
+              <span key={l.name} className="inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1 text-[11px] font-semibold text-foreground">
+                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: l.color ?? "#6366f1" }} />
+                {l.name} <span className="text-muted-foreground">{l.percent}%</span>
+              </span>
+            ))}
+          </div>
+        )}
+        {g.recentRepos.length > 0 && (
+          <ul className="space-y-1.5">
+            {g.recentRepos.slice(0, 3).map((r) => (
+              <li key={r.name} className="flex items-center justify-between gap-2 text-sm">
+                <a href={r.url} target="_blank" rel="noopener noreferrer" className="truncate font-semibold text-foreground hover:text-indigo-500">{r.name}</a>
+                {onAsk && (
+                  <button type="button" onClick={() => onAsk(`Tell me about his ${r.name} project`)} className="shrink-0 text-[11px] font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
+                    Ask about this
+                  </button>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function ToolRunning({ name }: { name: string }) {
   return (
     <div className="inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/5 px-3 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
@@ -781,6 +860,10 @@ export function ToolCallView({
     case "search_blogs": {
       const items = parseToolResult<Blog[]>(resultJson) ?? [];
       return <BlogsGrid items={items} onAsk={onAsk} />;
+    }
+    case "get_github_activity": {
+      const g = parseToolResult<GitHubSummary>(resultJson);
+      return g?.username ? <GitHubCard g={g} onAsk={onAsk} /> : null;
     }
     case "get_blog": {
       const b = parseToolResult<Blog>(resultJson);

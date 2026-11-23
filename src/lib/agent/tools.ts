@@ -78,6 +78,15 @@ export const agentTools = {
       };
     },
   }),
+  get_github_activity: tool({
+    description:
+      "Live GitHub stats for Aditya (ErAditya1): contributions in the last year, current and longest streak, top languages, recently updated public repos and the last 12 weeks of activity. Use for questions about his GitHub, coding activity, consistency or open source.",
+    inputSchema: z.object({}),
+    execute: async () => {
+      const g = await data.getGitHubSummary();
+      return g ? shown(g) : { error: "GitHub stats are not available right now." };
+    },
+  }),
   [CONTACT_TOOL]: tool({
     description:
       "Send Aditya a contact/hiring enquiry on the visitor's behalf. The visitor will see a form pre-filled with these values and must approve it before anything is sent. Only call this when the visitor wants to contact or hire Aditya. Fill in what you know; ask for name and email if missing.",

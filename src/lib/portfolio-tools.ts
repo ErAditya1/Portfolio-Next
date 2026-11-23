@@ -14,6 +14,7 @@ import Blog from "@/models/Blog";
 import Enquiry from "@/models/Enquiry";
 import SiteSettings from "@/models/SiteSettings";
 import { sendEnquiryNotification } from "@/lib/mailer";
+export { getGitHubSummary } from "@/lib/github";
 
 const SITE_URL = (process.env.NEXTAUTH_URL || "https://eraditya.vercel.app").replace(/\/$/, "");
 

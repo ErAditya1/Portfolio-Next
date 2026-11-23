@@ -78,7 +78,10 @@ export async function generateMetadata(): Promise<Metadata> {
       apple: "/images/aditya_profile.png",
     },
     alternates: {
-      types: { "text/plain": [{ url: "/llms.txt", title: "LLM-readable profile" }] },
+      types: {
+        "text/plain": [{ url: "/llms.txt", title: "LLM-readable profile" }],
+        "application/rss+xml": [{ url: "/rss.xml", title: "Aditya Kumar's blog" }],
+      },
     },
   };
 }

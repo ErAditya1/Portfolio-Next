@@ -92,6 +92,18 @@ export function registerPublicTools(server: McpServer) {
     },
     async ({ slug }) => json(await tools.getBlog(slug), `No published post with slug "${slug}".`)
   );
+
+  server.registerTool(
+    "get_github_activity",
+    {
+      title: "Get Aditya's live GitHub activity",
+      description:
+        "Live GitHub stats for Aditya (ErAditya1), refreshed every few minutes: contributions in the last year (commits, PRs, private work as counts), current and longest streak, top languages, recently updated public repositories and the last 12 weeks of daily activity.",
+      inputSchema: z.object({}),
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async () => json(await tools.getGitHubSummary(), "GitHub stats are not available right now.")
+  );
 }
 
 /** Tools for the site owner only. Mounted behind a bearer token. */
